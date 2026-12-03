@@ -10,7 +10,7 @@
 @media (max-width: 700px) {
   .hero::after { background: linear-gradient(#0a3060d9 3%, #0a3060a6 37%, transparent 72%); }
 }
-.hero-inner{position:relative;z-index:1;min-height:510px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px}.hero h1{font-size:clamp(52px,6.4vw,88px);line-height:.98;letter-spacing:-.05em;margin:23px 0 20px;max-width:620px}.hero h1 em{font-style:normal;color:var(--yellow)}.hero p{font-size:17px;line-height:1.7;max-width:475px;margin-bottom:30px;color:#eaf5ff}.hero-art{min-height:490px;position:relative;display:flex;align-items:center;justify-content:center}.hero-art:before{content:'';box-sizing:border-box;width:min(470px,93%);aspect-ratio:1;position:absolute;background:#fff2d2;border:12px solid #a9d5f7;border-radius:50%;box-shadow:0 0 0 14px #ffffff22;transform:rotate(-10deg)}.hero-art img{position:relative;z-index:1;width:min(410px,87%);filter:drop-shadow(0 18px 12px #06295750);transform:rotate(5deg)}.ticker{background:var(--yellow);color:var(--deep);text-align:center;padding:14px 5px;font-size:13px;letter-spacing:.11em;font-weight:900}.section{padding:80px 0}.section-title{font-size:clamp(33px,4vw,49px);line-height:1.05;letter-spacing:-.035em;margin:12px 0 12px}.section-intro{color:#56728f;max-width:600px;line-height:1.65;margin:0}.section-header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:33px}.mini-label{color:var(--blue);text-transform:uppercase;font-weight:900;letter-spacing:.16em;font-size:12px}#favorites { padding-block: clamp(36px, 5vw, 64px); }
+.hero-inner{position:relative;z-index:1;min-height:510px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px}.hero h1{font-size:clamp(52px,6.4vw,88px);line-height:.98;letter-spacing:-.05em;margin:23px 0 20px;max-width:620px}.hero h1 em{font-style:normal;color:var(--yellow)}.hero p{font-size:17px;line-height:1.7;max-width:475px;margin-bottom:30px;color:#eaf5ff}.hero-art{min-height:490px;position:relative;display:flex;align-items:center;justify-content:center}.hero-art:before{content:'';box-sizing:border-box;width:min(470px,93%);aspect-ratio:1;position:absolute;background:#fff2d2;border:12px solid #a9d5f7;border-radius:50%;box-shadow:0 0 0 14px #ffffff22;transform:rotate(-10deg)}.hero-art img{position:relative;z-index:1;width:min(410px,87%);filter:drop-shadow(0 18px 12px #06295750);transform:rotate(5deg)}.section{padding:80px 0}.section-title{font-size:clamp(33px,4vw,49px);line-height:1.05;letter-spacing:-.035em;margin:12px 0 12px}.section-intro{color:#56728f;max-width:600px;line-height:1.65;margin:0}.section-header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:33px}.mini-label{color:var(--blue);text-transform:uppercase;font-weight:900;letter-spacing:.16em;font-size:12px}#favorites { padding-block: clamp(36px, 5vw, 64px); }
 #favorites .shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -288,10 +288,13 @@
   font-size: 12px;
 }
 .footer-bottom p { margin-block: 0; }
+@media (width > 600px) {
+  .footer-links { translate: 0 4px; }
+}
 @media (max-width: 600px) {
   .footer .footer-inner { align-items: flex-start; flex-direction: column; }
 }
-.hide{display:none!important}@media(max-width:900px){.about-grid{gap:24px}.hero h1{font-size:64px}}@media(max-width:700px){.shell{padding:0 18px}.nav{height:64px}.brand{font-size:17px;gap:5px}.brand img{height:50px;width:50px}.navlinks{gap:14px}.navlinks a:not(.pill){display:none}.navlinks .pill{padding:9px 13px;font-size:12px}.hero-inner{grid-template-columns:minmax(0,1fr);min-height:unset;padding-block:28px 24px;gap:18px}.hero h1{font-size:clamp(43px,11vw,68px);margin:12px 0}.hero p{font-size:15px;line-height:1.55;margin:0 0 18px}.hero-art{min-height:0;width:min(100%,320px);aspect-ratio:1;margin-inline:auto}.hero-art:before{width:calc(100% - 24px);border-width:9px;box-shadow:0 0 0 8px #ffffff22}.hero-art img{width:82%;transform:none;filter:drop-shadow(0 8px 8px #06295750)}.section{padding:56px 0}.about-grid,.contact-grid{grid-template-columns:1fr}.ticker{font-size:10px;letter-spacing:.04em;padding:10px 8px}.section-title{font-size:37px}}
+.hide{display:none!important}@media(max-width:900px){.about-grid{gap:24px}.hero h1{font-size:64px}}@media(max-width:700px){.shell{padding:0 18px}.nav{height:64px}.brand{font-size:17px;gap:5px}.brand img{height:50px;width:50px}.navlinks{gap:14px}.navlinks a:not(.pill){display:none}.navlinks .pill{padding:9px 13px;font-size:12px}.hero-inner{grid-template-columns:minmax(0,1fr);min-height:unset;padding-block:28px 24px;gap:18px}.hero h1{font-size:clamp(43px,11vw,68px);margin:12px 0}.hero p{font-size:15px;line-height:1.55;margin:0 0 18px}.hero-art{min-height:0;width:min(100%,320px);aspect-ratio:1;margin-inline:auto}.hero-art:before{width:calc(100% - 24px);border-width:9px;box-shadow:0 0 0 8px #ffffff22}.hero-art img{width:82%;transform:none;filter:drop-shadow(0 8px 8px #06295750)}.section{padding:56px 0}.about-grid,.contact-grid{grid-template-columns:1fr}.section-title{font-size:37px}}
 
 .nav-visit { background: transparent; border-color: var(--navy); color: var(--navy); box-shadow: none; }
 .nav-visit:hover { background: #eaf4ff; box-shadow: none; transform: none; }
@@ -326,7 +329,7 @@
 @media (width > 700px) {
   .brand { font-size: clamp(24px, 2.3vw, 29px); }
   .brand img { width: 78px; height: 78px; }
-  .navlinks { gap: clamp(14px, 2vw, 27px); font-size: 15px; }
+  .navlinks { gap: clamp(14px, 2vw, 27px); font: 900 clamp(16px, 1.5vw, 19px)/1.2 'Nunito', sans-serif; }
   .navlinks a { white-space: nowrap; }
   .navlinks a:not(.pill) {
     display: inline-flex;
@@ -351,7 +354,33 @@
     text-wrap: balance;
   }
 }
-</style></head><body><div class="top-note">TAKEOUT FAVORITES • CALABANGA, CAMARINES SUR</div><div class="nav-wrap"><nav class="nav shell"><a class="brand" href="#top"><img src="assets/logo.webp" alt="Yiyo's Corner original logo"><span>Yiyo's Corner</span></a><div class="navlinks"><a href="#favorites">Favorites</a><a href="#menu">Menu</a><a href="#about">Our Story</a><a class="pill nav-visit" href="#visit">Visit us ↗</a></div></nav></div><main id="top"><section class="hero"><div class="shell hero-inner"><div><h1>A little corner of <em>happiness.</em></h1><p>From creamy coffee to refreshing drinks, ice cream and easy snacks — there's always something good waiting at Yiyo's Corner.</p><a class="pill" href="#menu">View menu <span aria-hidden="true">↗</span></a></div><div class="hero-art"><img src="assets/logo.webp" alt="Yiyo's Corner logo featuring the original ice-cream-loving mascot"></div></div></section><div class="ticker">COFFEE ✦ MATCHA ✦ MILK TEA ✦ ICE CREAM ✦ FLOATS ✦ SNACKS</div><section class="section" id="favorites"><div class="shell"><h2 class="section-title">Customer Favorites</h2>
+.promo-strip { --banner-width: clamp(880px, 100vw, 1200px); }
+.promo-viewport { overflow-x: auto; }
+.promo-viewport:focus-visible { outline: 2px solid var(--yellow); outline-offset: -3px; }
+.promo-track {
+  width: max(100%, var(--banner-width));
+  background: url('assets/shop-banner.webp') repeat-x 0 0 / var(--banner-width) auto;
+}
+.promo-track img { display: block; width: var(--banner-width); height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .promo-viewport { overflow: hidden; }
+  .promo-track {
+    width: calc(100% + var(--banner-width));
+    animation: promo-loop 42s linear infinite;
+  }
+  .promo-viewport:hover .promo-track,
+  .promo-viewport:focus .promo-track { animation-play-state: paused; }
+}
+@keyframes promo-loop {
+  to { transform: translateX(calc(-1 * var(--banner-width))); }
+}
+</style></head><body><div class="top-note">TAKEOUT FAVORITES • CALABANGA, CAMARINES SUR</div><div class="nav-wrap"><nav class="nav shell"><a class="brand" href="#top"><img src="assets/logo.webp" alt="Yiyo's Corner original logo"><span>Yiyo's Corner</span></a><div class="navlinks"><a href="#favorites">Favorites</a><a href="#menu">Menu</a><a href="#about">Our Story</a><a class="pill nav-visit" href="#visit">Visit us ↗</a></div></nav></div><main id="top"><section class="hero"><div class="shell hero-inner"><div><h1>A little corner of <em>happiness.</em></h1><p>From creamy coffee to refreshing drinks, ice cream and easy snacks — there's always something good waiting at Yiyo's Corner.</p><a class="pill" href="#menu">View menu <span aria-hidden="true">↗</span></a></div><div class="hero-art"><img src="assets/logo.webp" alt="Yiyo's Corner logo featuring the original ice-cream-loving mascot"></div></div></section><section class="promo-strip" aria-label="Yiyo's Corner highlights">
+  <div class="promo-viewport" tabindex="0" role="region" aria-label="Promotional banner">
+    <div class="promo-track">
+      <img src="assets/shop-banner.webp" width="2400" height="600" alt="Yiyo's Corner highlights: ice cream cones, cups and floats; coffee; fries and siomai; milk tea and fruit sodas.">
+    </div>
+  </div>
+</section><section class="section" id="favorites"><div class="shell"><h2 class="section-title">Customer Favorites</h2>
 <div class="feature-grid"><article class="feature"><div class="product-frame"><img class="product-art" src="assets/caramel-macchiato.webp" alt="Iced coffee with caramel drizzle" loading="lazy" decoding="async"></div><div class="product-copy"><h3>Caramel Macchiato</h3></div></article><article class="feature"><div class="product-frame"><img class="product-art" src="assets/mocha.webp" alt="Iced mocha topped with chocolate powder" loading="lazy" decoding="async"></div><div class="product-copy"><h3>Mocha</h3></div></article><article class="feature"><div class="product-frame"><img class="product-art" src="assets/spanish-latte.webp" alt="Iced coffee with swirls of milk" loading="lazy" decoding="async"></div><div class="product-copy"><h3>Spanish Latte</h3></div></article></div><a href="#menu" class="favorites-menu-link">View full menu</a></div></section><section class="section menu-area" id="menu">
   <div class="shell">
     <div class="menu-header">
