@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#1768b6"><title>Yiyo's Corner — A little corner of happiness</title><meta name="description" content="Explore coffee, matcha, floats, milk tea, snacks and more at Yiyo's Corner in Calabanga, Camarines Sur."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Text&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet"><style>
+:root{--blue:#216eb7;--navy:#0d3f7d;--deep:#0a3060;--cream:#fff7e8;--paper:#fffdf6;--yellow:#ffc546;--pink:#ffb8bd;--brown:#56351e;--line:#d3e1f0}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:var(--deep);background:var(--cream)}h1,h2,h3,.display{font-family:'Nunito',sans-serif}a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e8a524;outline-offset:3px}img{max-width:100%;display:block}.shell{max-width:1240px;margin:auto;padding:0 28px}.top-note{background:var(--navy);color:#fff;text-align:center;font-size:12px;font-weight:800;letter-spacing:.095em;padding:9px 12px}.nav{height:91px;display:flex;align-items:center;justify-content:space-between;gap:20px}.nav-wrap{background:rgba(255,253,246,.95);border-bottom:1px solid #d6e4f2;position:sticky;top:0;z-index:50;backdrop-filter:blur(15px)}.brand{display:flex;align-items:center;gap:13px;font-family:'Nunito',sans-serif;font-size:22px;font-weight:900}.brand img{height:70px;width:70px;object-fit:contain}.navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:800}.navlinks a:hover{color:var(--blue)}.pill{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--yellow);color:#173b65;padding:13px 22px;border-radius:999px;font-weight:900;border:2px solid var(--deep);box-shadow:4px 4px 0 var(--deep);transition:transform .15s,box-shadow .15s}.pill:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--deep)}.pill.blue{background:var(--blue);color:white}.hero{overflow:hidden;background:radial-gradient(circle at 75% 38%,#6eb5ee 0%,#3988cc 33%,#1e68ae 73%,#165a9d 100%);color:#fff;position:relative;border-bottom:8px solid var(--yellow)}.hero:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#fff8 1px,transparent 1px);background-size:36px 36px;opacity:.22;pointer-events:none}.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0a3060b3, transparent 72%);
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .hero::after { background: linear-gradient(#0a3060d9 3%, #0a3060a6 37%, transparent 72%); }
+}
+.hero-inner{position:relative;z-index:1;min-height:510px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px}.hero h1{font-size:clamp(52px,6.4vw,88px);line-height:.98;letter-spacing:-.05em;margin:23px 0 20px;max-width:620px}.hero h1 em{font-style:normal;color:var(--yellow)}.hero p{font-size:17px;line-height:1.7;max-width:475px;margin-bottom:30px;color:#eaf5ff}.hero-art{min-height:490px;position:relative;display:flex;align-items:center;justify-content:center}.hero-art:before{content:'';box-sizing:border-box;width:min(470px,93%);aspect-ratio:1;position:absolute;background:#fff2d2;border:12px solid #a9d5f7;border-radius:50%;box-shadow:0 0 0 14px #ffffff22;transform:rotate(-10deg)}.hero-art img{position:relative;z-index:1;width:min(410px,87%);filter:drop-shadow(0 18px 12px #06295750);transform:rotate(5deg)}.ticker{background:var(--yellow);color:var(--deep);text-align:center;padding:14px 5px;font-size:13px;letter-spacing:.11em;font-weight:900}.section{padding:80px 0}.section-title{font-size:clamp(33px,4vw,49px);line-height:1.05;letter-spacing:-.035em;margin:12px 0 12px}.section-intro{color:#56728f;max-width:600px;line-height:1.65;margin:0}.section-header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:33px}.mini-label{color:var(--blue);text-transform:uppercase;font-weight:900;letter-spacing:.16em;font-size:12px}#favorites { padding-block: clamp(36px, 5vw, 64px); }
+#favorites .shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "heading link" "drinks drinks";
+  align-items: center;
+  gap: 18px 16px;
+}
+#favorites .section-title { grid-area: heading; }
+#favorites .feature-grid { grid-area: drinks; }
+.favorites-menu-link { grid-area: link; justify-self: end; }
+#favorites .section-title { margin: 0; }
+.favorites-menu-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--navy);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }.feature {
+  overflow: hidden;
+  border-radius: 18px;
+}
+.feature,
+.menu-card {
+  background: #fff;
+  border: 1px solid #ded0b5;
+}
+.product-frame {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #fff;
+}
+.product-art {
+  position: absolute;
+  top: var(--photo-top, 0);
+  left: 50%;
+  width: var(--photo-width, 100%);
+  height: var(--photo-height, 100%);
+  object-fit: contain;
+  translate: -50% 0;
+  transform-origin: center 80%;
+}
+.product-art[src$="caramel-macchiato.webp"] {
+  --photo-width: 95.3%;
+  --photo-top: -17.1%;
+  --photo-height: auto;
+}
+.product-art[src$="mocha.webp"],
+.product-art[src$="dirty-matcha.webp"] {
+  --photo-width: 94.9%;
+  --photo-top: -17.8%;
+  --photo-height: auto;
+}
+.product-art[src$="spanish-latte.webp"] {
+  --photo-width: 92.3%;
+  --photo-top: -14.8%;
+  --photo-height: auto;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .feature, .menu-card { transition: box-shadow .2s ease; }
+  .product-art { transition: transform .2s ease; }
+  .feature:hover, .menu-card:hover { box-shadow: 0 7px 20px #56351e21; }
+  .feature:hover .product-art, .menu-card:hover .product-art { transform: scale(1.03); }
+}
+
+.product-copy{padding:4px 12px 16px;text-align:center}.product-copy h3{font-size:clamp(18px, 2vw, 24px);line-height:1.2;margin:0}
+.menu-area{background:var(--cream);border-block:1px solid #ead9bd;scroll-margin-top:90px}
+.menu-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.menu-header .section-title{margin-top:0}
+.menu-search{display:grid;gap:6px;width:min(100%,310px);font-size:14px;font-weight:800}
+.menu-search input{width:100%;min-height:46px;padding:10px 14px;border:1px solid #637e9b;border-radius:12px;background:var(--paper);font:inherit;color:var(--deep)}
+.menu-search input::placeholder{color:#526c84}
+.menu-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:8px;padding:12px;background:var(--navy);border-radius:18px}
+.menu-category{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:2px solid transparent;border-radius:10px;background:#eaf4ff;color:var(--deep);text-align:left;font:800 15px/1.2 'Nunito',sans-serif}
+.menu-category::after{content:'';width:12px;height:5px;flex:none;background:#dc7393;border-radius:2px;transform:rotate(-28deg)}
+.menu-category:nth-child(3n + 2)::after{background:var(--blue);transform:rotate(22deg)}
+.menu-category:nth-child(3n)::after{background:#528466;transform:rotate(-48deg)}
+.menu-category:hover{border-color:var(--blue)}
+.menu-category[aria-pressed=true]{background:var(--yellow);border-color:var(--deep)}
+.menu-category:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.menu-results{margin-top:26px}
+.menu-results h3{font-size:clamp(24px,4vw,34px);letter-spacing:-.02em;margin:0 0 14px}
+.menu-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));align-items:start;gap:12px}
+.menu-card{min-width:0;overflow:hidden;border-radius:14px}
+.menu-card:has(.product-frame){align-self:stretch;display:flex;flex-direction:column}
+.menu-card:has(.product-frame) .menu-card-copy{flex:1;display:flex;flex-direction:column}
+.menu-card:has(.product-frame) .menu-prices{margin-top:auto}
+.menu-card-copy{padding:14px 16px 16px}
+.menu-card h4{margin:0 0 12px;color:var(--deep);font:900 18px/1.2 'Nunito',sans-serif;overflow-wrap:anywhere}
+.menu-card small{display:block;margin:0 0 6px;color:#48657e;font-weight:700}
+.menu-prices{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.menu-price{display:grid;gap:1px;padding:5px 9px;border-radius:7px;background:#eaf4ff;color:var(--navy);font-size:12px}
+.menu-price strong{font-size:15px;font-variant-numeric:tabular-nums}
+.menu-empty{color:#48657e;margin:0}
+@media (max-width: 700px) {
+  .menu-header { gap: 12px; margin-bottom: 14px; }
+  .menu-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .menu-category {
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid #7895b3;
+    border-radius: 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .menu-results { margin-top: 16px; }
+}
+@media(max-width:480px){
+  .menu-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menu-card-copy{padding:11px}
+  .menu-card h4{font-size:16px}
+}
+.menu-foot{font-size:12px;color:#48657e;margin-top:24px}.menu-foot a{color:var(--navy);font-weight:800;text-decoration:underline;text-underline-offset:3px}.about-grid{display:grid;grid-template-columns:1.03fr 1fr;gap:54px;align-items:center} 
+.store-photo {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid #d5c4a6;
+}
+.about-copy { min-width: 0; }
+.about-copy .section-title {
+  font: 400 clamp(34px, 4.5vw, 54px)/1.05 'DM Serif Text', Georgia, serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  margin: 0 0 16px;
+}
+.about-copy p {
+  max-width: 52ch;
+  margin: 0 0 12px;
+  color: #38536b;
+  line-height: 1.6;
+}
+.hours {
+  max-width: 480px;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px solid #d5c4a6;
+  border-radius: 14px;
+  background: var(--paper);
+}
+.hours h3 { margin: 0 0 6px; font: 700 16px/1.3 'DM Sans', sans-serif; }
+.hours dl { margin: 0; }
+.hours dl div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 12px;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.hours dl div + div { border-top: 1px solid #eadcc5; }
+.hours dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.about-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 1px solid #a9c5e1;
+  border-radius: 10px;
+  background: #edf5fc;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.about-social svg { width: 18px; height: 18px; flex: none; }
+.about-social:hover {
+  border-color: var(--navy);
+  background: #dceeff;
+}
+.about-social:focus-visible {
+  outline-color: var(--navy);
+}
+.contact {
+  background: var(--navy);
+  color: #fff;
+  padding-block: clamp(28px, 5vw, 56px);
+}
+.contact h2 {
+  margin: 0 0 18px;
+  font: 400 clamp(34px, 4.5vw, 54px)/1.05 'DM Serif Text', Georgia, serif;
+  letter-spacing: -.025em;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.visit-panel {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid #a9c9ec55;
+  border-radius: 14px;
+  background: #fff1;
+}
+.visit-panel h3 { margin: 0; font: 800 17px/1.3 'DM Sans', sans-serif; }
+.visit-panel p,
+.visit-panel address { margin: 0; color: #e8f2ff; font: 400 15px/1.5 'DM Sans', sans-serif; }
+.visit-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.visit-action { padding: 8px 14px; border: 1px solid transparent; border-radius: 10px; }
+.visit-directions { background: var(--yellow); color: var(--deep); }
+.visit-directions:hover { background: #ffdb82; }
+.visit-message { border-color: #b9d8f6; color: #fff; }
+.visit-message:hover { background: #ffffff20; }
+.footer {
+  background: #082d58;
+  color: #d2e5fa;
+  line-height: 1.45;
+}
+.footer .footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: clamp(16px, 3vw, 26px);
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.footer-brand img { width: 58px; height: 58px; object-fit: contain; }
+.footer-brand strong {
+  display: block;
+  color: #fff;
+  font: 900 21px/1.2 'Nunito', sans-serif;
+}
+.footer-brand span { display: block; margin-top: 3px; font-size: 13px; }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footer a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.footer-links svg { width: 16px; height: 16px; flex: none; }
+.footer-links a[href^="https://www.facebook.com/"] svg { translate: 0 -1px; }
+.footer a:hover, .footer a:focus-visible {
+  color: var(--yellow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-bottom {
+  padding-block: 8px;
+  border-top: 1px solid #416183;
+  font-size: 12px;
+}
+.footer-bottom p { margin-block: 0; }
+@media (max-width: 600px) {
+  .footer .footer-inner { align-items: flex-start; flex-direction: column; }
+}
+.hide{display:none!important}@media(max-width:900px){.about-grid{gap:24px}.hero h1{font-size:64px}}@media(max-width:700px){.shell{padding:0 18px}.nav{height:64px}.brand{font-size:17px;gap:5px}.brand img{height:50px;width:50px}.navlinks{gap:14px}.navlinks a:not(.pill){display:none}.navlinks .pill{padding:9px 13px;font-size:12px}.hero-inner{grid-template-columns:minmax(0,1fr);min-height:unset;padding-block:28px 24px;gap:18px}.hero h1{font-size:clamp(43px,11vw,68px);margin:12px 0}.hero p{font-size:15px;line-height:1.55;margin:0 0 18px}.hero-art{min-height:0;width:min(100%,320px);aspect-ratio:1;margin-inline:auto}.hero-art:before{width:calc(100% - 24px);border-width:9px;box-shadow:0 0 0 8px #ffffff22}.hero-art img{width:82%;transform:none;filter:drop-shadow(0 8px 8px #06295750)}.section{padding:56px 0}.about-grid,.contact-grid{grid-template-columns:1fr}.ticker{font-size:10px;letter-spacing:.04em;padding:10px 8px}.section-title{font-size:37px}}
+
+.nav-visit { background: transparent; border-color: var(--navy); color: var(--navy); box-shadow: none; }
+.nav-visit:hover { background: #eaf4ff; box-shadow: none; transform: none; }
+#favorites, #about, #visit { scroll-margin-top: 90px; }
+@media (max-width: 700px) {
+  #favorites { padding-bottom: 20px; }
+  #favorites .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "drinks";
+    gap: 8px;
+  }
+  #favorites .section-title { font-size: clamp(25px, 6vw, 33px); }
+  .favorites-menu-link { display: none; }
+  .feature-grid {
+    gap: 4px;
+    padding: 8px 4px 12px;
+    border: 1px solid #ded0b5;
+    border-radius: 16px;
+    background: #fff;
+  }
+  .feature { border: 0; border-radius: 0; }
+  .feature .product-frame { width: min(100%, 128px); margin-inline: auto; }
+  .feature .product-copy { padding: 2px 3px 0; }
+  .feature .product-copy h3 { font-size: clamp(13px, 3.6vw, 17px); text-wrap: balance; overflow-wrap: anywhere; }
+}
+@media (max-width: 700px) {
+  #menu { padding-block: 30px 16px; }
+  #menu .menu-foot { margin: 16px 0 0; }
+  #about { padding-block: 20px 32px; }
+  #about .about-grid { gap: 18px; }
+}
+@media (width > 700px) {
+  .brand { font-size: clamp(24px, 2.3vw, 29px); }
+  .brand img { width: 78px; height: 78px; }
+  .navlinks { gap: clamp(14px, 2vw, 27px); font-size: 15px; }
+  .navlinks a { white-space: nowrap; }
+  .navlinks a:not(.pill) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  #favorites { padding-block: clamp(28px, 3.25vw, 40px) 16px; }
+  #favorites .feature .product-frame {
+    width: min(100%, clamp(188px, 19vw, 228px));
+    margin-inline: auto;
+  }
+  #menu { padding-block: 26px 26px; }
+  #menu .menu-foot { margin: 18px 0 0; }
+  #about { padding-block: clamp(28px, 3.25vw, 42px); }
+  #visit { padding-block: clamp(28px, 3.25vw, 40px) clamp(26px, 3.5vw, 40px); }
+  .visit-panel { grid-template-rows: auto 1fr auto; }
+  .menu-header { margin-bottom: 12px; }
+  .menu-category {
+    min-width: 0;
+    column-gap: 6px;
+    padding-inline: 10px;
+    text-wrap: balance;
+  }
+}
+</style></head><body><div class="top-note">TAKEOUT FAVORITES • CALABANGA, CAMARINES SUR</div><div class="nav-wrap"><nav class="nav shell"><a class="brand" href="#top"><img src="assets/logo.webp" alt="Yiyo's Corner original logo"><span>Yiyo's Corner</span></a><div class="navlinks"><a href="#favorites">Favorites</a><a href="#menu">Menu</a><a href="#about">Our Story</a><a class="pill nav-visit" href="#visit">Visit us ↗</a></div></nav></div><main id="top"><section class="hero"><div class="shell hero-inner"><div><h1>A little corner of <em>happiness.</em></h1><p>From creamy coffee to refreshing drinks, ice cream and easy snacks — there's always something good waiting at Yiyo's Corner.</p><a class="pill" href="#menu">View menu <span aria-hidden="true">↗</span></a></div><div class="hero-art"><img src="assets/logo.webp" alt="Yiyo's Corner logo featuring the original ice-cream-loving mascot"></div></div></section><div class="ticker">COFFEE ✦ MATCHA ✦ MILK TEA ✦ ICE CREAM ✦ FLOATS ✦ SNACKS</div><section class="section" id="favorites"><div class="shell"><h2 class="section-title">Customer Favorites</h2>
+<div class="feature-grid"><article class="feature"><div class="product-frame"><img class="product-art" src="assets/caramel-macchiato.webp" alt="Iced coffee with caramel drizzle" loading="lazy" decoding="async"></div><div class="product-copy"><h3>Caramel Macchiato</h3></div></article><article class="feature"><div class="product-frame"><img class="product-art" src="assets/mocha.webp" alt="Iced mocha topped with chocolate powder" loading="lazy" decoding="async"></div><div class="product-copy"><h3>Mocha</h3></div></article><article class="feature"><div class="product-frame"><img class="product-art" src="assets/spanish-latte.webp" alt="Iced coffee with swirls of milk" loading="lazy" decoding="async"></div><div class="product-copy"><h3>Spanish Latte</h3></div></article></div><a href="#menu" class="favorites-menu-link">View full menu</a></div></section><section class="section menu-area" id="menu">
+  <div class="shell">
+    <div class="menu-header">
+      <div>
+        <h2 class="section-title">Yiyo's menu.</h2>
+        <p class="section-intro">Pick a category or search for a favorite. Prices and availability may change in store.</p>
+      </div>
+      <label class="menu-search">Search the menu
+        <input type="search" id="menuSearch" placeholder="Try mocha or siomai">
+      </label>
+    </div>
+    <div class="menu-categories" id="filterList" role="group" aria-label="Menu categories"></div>
+    <div class="menu-results">
+      <h3 id="menuResultsTitle" aria-live="polite" aria-atomic="true">Coffee</h3>
+      <div class="menu-products" id="menuItems"></div>
+    </div>
+    <p class="menu-foot"><a href="https://www.facebook.com/messages/t/1393493933852975" target="_blank" rel="noopener noreferrer">Message us on Messenger</a> about availability, pickup, or delivery. Delivery depends on service availability.</p></div></section><section class="section" id="about">
+  <div class="shell about-grid">
+    <img class="store-photo" src="assets/storefront-small.webp" alt="Actual Yiyo's Corner storefront in the evening with hand-painted colorful wall art and string lights">
+    <div class="about-copy">
+      <h2 class="section-title">A place for the neighborhood.</h2>
+      <p>Yiyo's Corner started with a simple idea: a small family store where neighbors can stop by for everyday needs, a snack or a drink.</p>
+      <p>Part sari-sari store, part café, we're building our little corner one day at a time. And because Yiyo loves ice cream, you'll find that sweet little detail right in our logo.</p>
+      <div class="hours">
+        <h3>Opening hours</h3>
+        <dl>
+          <div><dt>Saturday&ndash;Thursday</dt><dd>10:00 AM &ndash; 10:00 PM</dd></div>
+          <div><dt>Friday</dt><dd>1:00 PM &ndash; 10:00 PM</dd></div>
+        </dl>
+      </div>
+      <a class="about-social" href="https://www.facebook.com/profile.php?id=61595713926960" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12C24 5.373 18.627 0 12 0S0 5.373 0 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078V12h3.047V9.356c0-3.008 1.792-4.67 4.533-4.67 1.312 0 2.686.234 2.686.234v2.953H15.83c-1.49 0-1.955.925-1.955 1.875V12h3.328l-.532 3.469h-2.796v8.385C19.612 22.954 24 17.99 24 12Z"/></svg><span>Follow Yiyo's Corner on Facebook</span></a>
+    </div>
+  </div>
+</section><section class="contact" id="visit">
+  <div class="shell">
+    <h2>Visit us</h2>
+    <div class="contact-grid">
+      <div class="visit-panel">
+        <h3>Find us in Calabanga</h3>
+        <address>Zone 5, Sta. Cruz Ratay<br>Calabanga, 4405 Camarines Sur<br>Philippines</address>
+        <a class="visit-action visit-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Zone+5%2C+Sta.+Cruz+Ratay%2C+Calabanga%2C+Camarines+Sur%2C+Philippines" target="_blank" rel="noopener noreferrer">Get directions</a>
+      </div>
+      <div class="visit-panel">
+        <h3>Get in touch</h3>
+        <p>Ask us about pickup or whether delivery is available for your address.</p>
+        <a class="visit-action visit-message" href="https://www.facebook.com/messages/t/1393493933852975" target="_blank" rel="noopener noreferrer">Message on Messenger</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="shell footer-inner">
+    <div class="footer-brand">
+      <img src="assets/logo.webp" alt="" width="58" height="58" loading="lazy">
+      <div>
+        <strong>Yiyo's Corner</strong>
+        <span>Calabanga, Camarines Sur</span>
+      </div>
+    </div>
+    <ul class="footer-links" aria-label="Contact links">
+      <li><a href="https://www.facebook.com/profile.php?id=61595713926960" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12C24 5.373 18.627 0 12 0S0 5.373 0 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078V12h3.047V9.356c0-3.008 1.792-4.67 4.533-4.67 1.312 0 2.686.234 2.686.234v2.953H15.83c-1.49 0-1.955.925-1.955 1.875V12h3.328l-.532 3.469h-2.796v8.385C19.612 22.954 24 17.99 24 12Z"/></svg><span>Facebook</span></a></li>
+      <li><a href="tel:+639616352016"><svg viewBox="1.5 1.5 21 21" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-1.5 2a14 14 0 0 1-7.5-7.5L9 8l-2-5Z"/></svg><span>+63 961 635 2016</span></a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <p class="shell">&copy; <span id="year"></span> Yiyo's Corner</p>
+  </div>
+</footer>
+<script>
+const menu=[
+['Coffee','Caramel Macchiato','16oz ₱49 · 22oz ₱69'],['Coffee','Spanish Latte','16oz ₱49 · 22oz ₱69'],['Coffee','Mocha','16oz ₱49 · 22oz ₱69'],['Coffee','Dirty Matcha','16oz ₱49 · 22oz ₱69'],
+['Non-Coffee','Matcha Latte','16oz ₱35 · 22oz ₱45'],['Non-Coffee','Choco Lava','16oz ₱35 · 22oz ₱45'],['Non-Coffee','Milky Choco','16oz ₱35 · 22oz ₱45'],['Non-Coffee','Mango Milk','16oz ₱35 · 22oz ₱45'],['Non-Coffee','Strawberry Milk','16oz ₱35 · 22oz ₱45'],['Non-Coffee','Strawberry Matcha','16oz ₱35 · 22oz ₱45'],
+['Milk Tea','Okinawa Milk Tea','16oz ₱35 · 22oz ₱50'],['Milk Tea','Hokkaido Milk Tea','16oz ₱35 · 22oz ₱50'],['Milk Tea','Wintermelon Milk Tea','16oz ₱35 · 22oz ₱50'],['Milk Tea','Dark Choco Milk Tea','16oz ₱45 · 22oz ₱60'],['Milk Tea','Matcha Milk Tea','16oz ₱45 · 22oz ₱60'],['Milk Tea','Cookies & Cream Milk Tea','16oz ₱45 · 22oz ₱60'],['Milk Tea','Chocolate Milk Tea','16oz ₱45 · 22oz ₱60'],
+['Fruit Tea Soda','Lemon Fruit Tea Soda','16oz ₱35 · 22oz ₱45'],['Fruit Tea Soda','Yuzu Fruit Tea Soda','16oz ₱35 · 22oz ₱45'],['Fruit Tea Soda','Lychee Fruit Tea Soda','16oz ₱35 · 22oz ₱45'],['Fruit Tea Soda','Strawberry Fruit Tea Soda','16oz ₱35 · 22oz ₱45'],
+['Fruit Soda','Lemon Fruit Soda','16oz ₱40 · 22oz ₱50'],['Fruit Soda','Yuzu Fruit Soda','16oz ₱40 · 22oz ₱50'],['Fruit Soda','Lychee Fruit Soda','16oz ₱40 · 22oz ₱50'],['Fruit Soda','Strawberry Fruit Soda','16oz ₱40 · 22oz ₱50'],
+['Floats','Coke Float','8oz ₱20 · 12oz ₱30 · 16oz ₱40 · 22oz ₱50'],['Floats','Choco Float','8oz ₱30 · 12oz ₱40 · 16oz ₱50 · 22oz ₱60'],
+['Ice Cream','Small Cone','₱10'],['Ice Cream','Medium Cone','₱15'],['Ice Cream','Sugar Cone','₱20'],['Ice Cream','Sundae Cup','₱35'],
+['Fries & Siomai','Cheese Fries','Small ₱30 · Medium ₱45 · Large ₱60'],['Fries & Siomai','Barbeque Fries','Small ₱30 · Medium ₱45 · Large ₱60'],['Fries & Siomai','Sour Cream Fries','Small ₱30 · Medium ₱45 · Large ₱60'],['Fries & Siomai','Siomai (per pc)','₱5'],
+];
+const menuPhotos = {
+  'Caramel Macchiato': 'caramel-macchiato.webp',
+  'Spanish Latte': 'spanish-latte.webp',
+  Mocha: 'mocha.webp',
+  'Dirty Matcha': 'dirty-matcha.webp',
+};
+
+const categories = [...new Set(menu.map(([category]) => category))];
+const filters = document.querySelector('#filterList');
+const search = document.querySelector('#menuSearch');
+const resultsTitle = document.querySelector('#menuResultsTitle');
+const items = document.querySelector('#menuItems');
+let current = categories[0];
+
+for (const category of categories) {
+  const button = document.createElement('button');
+  button.className = 'menu-category';
+  button.type = 'button';
+  button.textContent = category;
+  button.addEventListener('click', () => {
+    current = category;
+    search.value = '';
+    renderMenu();
+  });
+  filters.append(button);
+}
+
+function createMenuCard([category, name, prices], showCategory) {
+  const card = document.createElement('article');
+  card.className = 'menu-card';
+  const photo = menuPhotos[name];
+  if (photo) {
+    const image = document.createElement('img');
+    image.className = 'product-art';
+    image.src = 'assets/' + photo;
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    const frame = document.createElement('div');
+    frame.className = 'product-frame';
+    frame.append(image);
+    card.append(frame);
+  }
+
+  const copy = document.createElement('div');
+  copy.className = 'menu-card-copy';
+  if (showCategory) {
+    const label = document.createElement('small');
+    label.textContent = category;
+    copy.append(label);
+  }
+
+  const heading = document.createElement('h4');
+  heading.textContent = name;
+  const priceList = document.createElement('ul');
+  priceList.className = 'menu-prices';
+  for (const entry of prices.split(' \u00b7 ')) {
+    const price = document.createElement('li');
+    price.className = 'menu-price';
+    const [size, amount] = entry.split('\u20b1');
+    const label = size.trim().replace(/^(\d+)oz$/, '$1 oz');
+    if (label) {
+      const sizeLabel = document.createElement('span');
+      sizeLabel.textContent = label;
+      price.append(sizeLabel);
+    }
+    const value = document.createElement('strong');
+    value.textContent = '\u20b1' + amount;
+    price.append(value);
+    priceList.append(price);
+  }
+  copy.append(heading, priceList);
+  card.append(copy);
+  return card;
+}
+
+function renderMenu() {
+  const query = search.value.trim().toLowerCase();
+  for (const button of filters.children) {
+    button.setAttribute('aria-pressed', !query && button.textContent === current);
+  }
+  const matches = menu.filter(([category, name]) => query
+    ? name.toLowerCase().includes(query) || category.toLowerCase().includes(query)
+    : category === current);
+  if (query) {
+    resultsTitle.textContent = matches.length
+      ? `Search results (${matches.length})`
+      : 'No matching items';
+  } else {
+    resultsTitle.textContent = current;
+  }
+
+  items.replaceChildren(...matches.map(item => createMenuCard(item, Boolean(query))));
+  if (!matches.length) {
+    const message = document.createElement('p');
+    message.className = 'menu-empty';
+    message.textContent = 'Try another search or pick a category.';
+    items.append(message);
+  }
+}
+
+search.addEventListener('input', renderMenu);
+renderMenu();
+document.querySelector('#year').textContent = new Date().getFullYear();
+</script></body></html>

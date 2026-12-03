@@ -1,0 +1,11 @@
+# Keep the public website and its optimized images.
+/*
+!/.gitignore
+!/index.html
+!/README.md
+!/assets/
+/assets/*
+!/assets/*.webp
+
+# The page uses storefront-small.webp instead.
+/assets/storefront.webp
