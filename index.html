@@ -61,10 +61,14 @@
   --photo-top: -17.1%;
   --photo-height: auto;
 }
-.product-art[src$="mocha.webp"],
-.product-art[src$="dirty-matcha.webp"] {
+.product-art[src$="mocha.webp"] {
   --photo-width: 94.9%;
   --photo-top: -17.8%;
+  --photo-height: auto;
+}
+.product-art[src$="dirty-matcha.webp"] {
+  --photo-width: 93.5%;
+  --photo-top: -19.2%;
   --photo-height: auto;
 }
 .product-art[src$="spanish-latte.webp"] {
@@ -248,10 +252,10 @@
   align-items: center;
   gap: 7px;
   min-height: 44px;
-  font-size: 14px;
+  font-size: clamp(16px, 1.4vw, 18px);
   font-weight: 700;
 }
-.footer-links svg { width: 16px; height: 16px; flex: none; }
+.footer-links svg { width: 18px; height: 18px; flex: none; }
 .footer-links a[href^="https://www.facebook.com/"] svg { translate: 0 -1px; }
 .footer a:hover, .footer a:focus-visible {
   color: var(--yellow);
@@ -299,7 +303,7 @@
 @media (max-width: 700px) {
   #menu { padding-block: 30px 16px; }
   #menu .menu-foot { margin: 16px 0 0; }
-  #about { padding-block: 20px 32px; }
+  #about { padding-block: 20px 20px; }
   #about .about-grid { gap: 18px; }
 }
 @media (width > 700px) {
@@ -330,7 +334,7 @@
     text-wrap: balance;
   }
 }
-.promo-strip { --banner-width: clamp(880px, 100vw, 1200px); }
+.promo-strip { --banner-width: clamp(880px, 100vw, 1200px); border-bottom: 8px solid var(--yellow); }
 .promo-viewport { overflow-x: auto; }
 .promo-viewport:focus-visible { outline: 2px solid var(--yellow); outline-offset: -3px; }
 .promo-track {
