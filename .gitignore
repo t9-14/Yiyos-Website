@@ -6,6 +6,10 @@
 !/assets/
 /assets/*
 !/assets/*.webp
+!/assets/dirty-matcha-film.mp4
+!/assets/mocha-film.mp4
+!/assets/caramel-macchiato-film.mp4
+!/assets/spanish-latte-film.mp4
 
 # The page uses storefront-small.webp instead.
 /assets/storefront.webp
