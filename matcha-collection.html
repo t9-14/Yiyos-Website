@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#1768b6"><title>Yiyo's Corner — A little corner of happiness</title><meta name="description" content="Browse coffee, matcha, milk tea, fruit sodas, floats, ice cream and snacks at Yiyo’s Corner in Calabanga, Camarines Sur. See menu prices and shop hours.">
+<link rel="canonical" href="https://yiyos-corner.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yiyo’s Corner">
+<meta property="og:title" content="Yiyo’s Corner | Café Menu in Calabanga">
+<meta property="og:description" content="Browse coffee, matcha, milk tea, fruit sodas, floats, ice cream and snacks at Yiyo’s Corner in Calabanga, Camarines Sur. See menu prices and shop hours.">
+<meta property="og:url" content="https://yiyos-corner.netlify.app/">
+<meta property="og:image" content="https://yiyos-corner.netlify.app/assets/storefront-small.webp">
+<meta property="og:image:alt" content="Yiyo’s Corner storefront with colorful painted walls and string lights">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Text&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet"><style>
+:root{--theme-dark:#17260e;--accent:#cee897;--ink:#233419;--wash:#e9eddc;--paper:#fcf8ef;--cream:#fff9e9;--serif:"DM Serif Text",Georgia,serif;--line:#b6ab913f}
+[data-drink-theme=mocha]{--theme-dark:#2c100d;--accent:#f0b49b;--ink:#481f19;--wash:#f4e5de}
+[data-drink-theme=caramel]{--theme-dark:#502710;--accent:#ffcc7e;--ink:#532a12;--wash:#f6e6ce}
+[data-drink-theme=latte]{--theme-dark:#794422;--accent:#ffe1aa;--ink:#4e321d;--wash:#f3e6d4}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 "DM Sans",Arial,sans-serif;background:var(--paper);color:var(--ink)}
+a,button,input{font:inherit;color:inherit}
+a{text-decoration:none}
+button{cursor:pointer;border:0;background:none;padding:0}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #e59233;outline-offset:4px}
+img{display:block;max-width:100%;object-fit:contain}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0}
+h1,h2,h3,.brand,.footer-brand strong{font:400 1em/1.04 var(--serif);letter-spacing:-.035em}
+h2{font-size:clamp(36px,4.6vw,68px);text-wrap:balance}
+h3{font-size:clamp(22px,2vw,30px)}
+ul{list-style:none;padding:0}
+.shell{width:min(87%,1280px);margin:auto}
+header,.drink-showcase,.contact,.footer{background:var(--theme-dark);color:var(--cream);transition:background-color .5s}
+header{position:sticky;top:0;z-index:10}
+nav,.brand,.navlinks,.visit,.drink-menu,.switcher,.arrows,.visit-action,.footer-inner,.footer-brand,.footer-contact,.footer a,.menu-header,.menu-prices,.menu-price,.hours dl div,.footer-bottom p{display:flex;align-items:center}
+nav,.switcher,.menu-header,.hours dl div,.footer-inner,.footer-bottom p{justify-content:space-between}
+nav{min-height:84px;border-bottom:1px solid #fff3}
+.brand{gap:10px;font-size:clamp(21px,2vw,30px)}
+.brand img{height:58px;width:52px}
+.navlinks{gap:clamp(20px,3vw,52px);font-weight:600;font-size:15px}
+.navlinks a,.footer a,.favorites-menu-link{display:inline-flex;align-items:center;min-height:44px}
+.navlinks a:hover,.footer a:hover{color:var(--accent)}
+.visit,.visit-action,.drink-menu{min-height:46px;padding:0 23px;gap:16px;font-size:15px;font-weight:700;border-radius:99px;border:1px solid #fff8;justify-content:center;width:fit-content;transition:background .25s,color .25s}
+.visit svg,.footer svg{width:19px;height:19px}
+.drink-showcase{overflow:clip}
+.drink-layout{display:grid;grid-template-columns:45% 55%;align-items:center;position:relative;min-height:clamp(490px,calc(100svh - 194px),780px)}
+.drink-caption{position:relative;z-index:2;padding:38px 0}
+.series{color:var(--accent);display:flex;gap:14px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.series:before{content:"";width:40px;height:1px;background:currentColor}
+h1{font-size:clamp(80px,min(10.9vw,17svh),168px);line-height:.89;letter-spacing:-.052em;margin:26px 0}
+h1 em{display:block;color:var(--accent);font-family:Georgia,serif;letter-spacing:-.065em}
+[data-drink-theme=caramel] h1{font-size:min(8.6vw,14svh,130px)}
+[data-drink-theme=latte] h1{font-size:min(10vw,16svh,150px)}
+#drink-note{font-size:clamp(16px,1.4vw,20px);max-width:25em;text-wrap:balance}
+.drink-menu{background:var(--accent);color:var(--theme-dark);border:0;min-height:54px;gap:30px;padding:0 26px;margin-top:30px}
+.drink-menu span,.visit-action span{font:22px Arial}
+.drink-menu:hover,.visit:hover,.visit-action:hover,.arrows button:hover{background:var(--cream);color:var(--theme-dark)}
+.drink-stage{position:absolute;inset:0 -8% 0 37%;isolation:isolate;max-height:59vw;margin-block:auto}
+
+.drink-stage{touch-action:pan-y pinch-zoom;--px:0px;--py:0px}
+.drink-scene{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .27s ease}
+.drink-scene[aria-hidden=false]{opacity:1;transition:opacity .5s ease .09s}
+.drink-scene::before{content:"";position:absolute;inset:-12% -14%;background:radial-gradient(ellipse closest-side,var(--glow),transparent);opacity:.87}
+[data-scene=matcha]{--glow:#68822e}
+[data-scene=mocha]{--glow:#984d31}
+[data-scene=caramel]{--glow:#e0893d}
+[data-scene=latte]{--glow:#ffc989}
+.cup-depth{position:absolute;height:100%;width:100%;display:grid;place-items:center;transform:translate(var(--px),var(--py));transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.cup-photo{position:absolute;width:100%;height:100%;left:0;top:0;overflow:visible;animation:levitate 5.4s ease-in-out infinite}
+.cup-enter{position:absolute;inset:0;transform:translateX(calc(var(--way,1)*-5%)) scale(.94);transition:transform .38s ease-in}
+.drink-scene[aria-hidden=false] .cup-enter{transform:none;transition:transform .8s cubic-bezier(.19,.78,.2,1)}
+.drink-stage:before{content:"";position:absolute;inset:88% 0 0;z-index:1;pointer-events:none;background:radial-gradient(ellipse closest-side,#120800b8,transparent);margin:auto;width:min(56%,40vh);animation:ground 5.4s ease-in-out infinite}
+@keyframes levitate{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4%)}}
+@keyframes ground{0%,100%{transform:scaleX(1);opacity:.88}50%{transform:scaleX(.82);opacity:.56}}
+.drink-stage.quiet:before,.quiet .cup-photo,.drink-stage:not(.in-view):before,.drink-stage:not(.in-view) .cup-photo{animation-play-state:paused}
+.motion-toggle{position:absolute;right:10%;bottom:6%;width:44px;height:44px;display:grid;place-items:center;border:1px solid #fff5;border-radius:50%;z-index:3}
+.motion-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.motion-toggle svg{width:16px;fill:currentColor}
+.motion-toggle .play,.quiet .pause{display:none}
+.quiet .play{display:block}
+@media(prefers-reduced-motion:reduce){.motion-toggle{display:none}}
+@media(min-width:741px) and (max-width:980px){.stamp{right:12%;top:3%;width:68px}}
+@media(max-width:740px){.motion-toggle{bottom:4%;right:5%}.drink-stage:before{width:54%}}
+.stamp{position:absolute;right:10%;top:9%;width:clamp(75px,8.3vw,124px);fill:var(--accent);transform:rotate(13deg);pointer-events:none}
+.stamp text{font:700 10px "DM Sans",sans-serif;letter-spacing:1.9px}
+.switcher{gap:5%;min-height:110px}
+.drink-controls{display:grid;grid-template-columns:1fr .86fr 1.34fr 1fr;flex:1}
+.drink-controls button{display:flex;gap:13px;align-items:center;border-top:1px solid #fff5;position:relative;min-height:82px;text-align:left;font-weight:500;color:#fff9e9c9;font-size:clamp(15px,1.26vw,20px)}
+.drink-controls button:before{content:"";position:absolute;inset:-2px 0 auto;height:3px;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .4s}
+.drink-controls button[aria-pressed=true]:before{transform:scaleX(1)}
+.drink-controls button:hover,.drink-controls button[aria-pressed=true]{color:var(--accent)}
+.drink-controls i{font:italic 16px Georgia}
+.arrows{gap:10px;padding-bottom:10px}
+.arrows button{border:1px solid #fff7;border-radius:50%;width:48px;height:48px;display:grid;place-items:center}
+.arrows svg{width:22px}
+.section,.contact{padding-block:clamp(46px,6vw,90px)}
+#favorites .shell{display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px}
+.favorites-menu-link{grid-area:1/2;font-weight:700;text-decoration:underline;text-underline-offset:6px}
+.feature-grid,.menu-products,.about-grid,.contact-grid{display:grid;gap:clamp(12px,2vw,32px)}
+.feature-grid{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}
+.feature{text-align:center}
+.feature .product-frame{background:#f6e1bc}
+.feature:nth-child(2) .product-frame{background:#ecd7cb}
+.feature:nth-child(3) .product-frame{background:#f2e9d6}
+.product-frame{display:grid;place-items:center;overflow:hidden;background:var(--paper);border-radius:6px}
+.product-art{height:clamp(155px,18vw,265px);width:100%;mix-blend-mode:multiply;transition:scale .35s}
+.feature:hover img,.menu-card:hover img{scale:1.04}
+.feature h3{margin-top:16px}
+.menu-area{background:var(--wash);transition:background .5s}
+.menu-header{gap:20px;align-items:end}
+.section-intro,.menu-foot{margin-top:14px;font-size:15px}
+.menu-search{font-weight:700;font-size:14px;flex:0 0 29%}
+.menu-search input{display:block;width:100%;min-height:48px;margin-top:6px;border:1px solid #0004;background:var(--paper);padding:0 16px;border-radius:6px}
+.menu-categories{display:flex;gap:6px;flex-wrap:wrap;border-block:1px solid #0002;padding:12px 0;margin:26px 0}
+.menu-category{padding:0 15px;min-height:44px;font-size:15px;font-weight:600;border-radius:4px}
+.menu-category:hover{background:#fff8}
+.menu-category[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.menu-products{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 25px}
+.menu-card{border-top:1px solid #0003;padding-top:16px}
+.menu-card:has(img){border:0;padding:0}
+.menu-card img{height:clamp(130px,15vw,220px)}
+.menu-card:has(img) h4{margin-top:14px}
+h4{font-size:clamp(17px,1.5vw,22px);line-height:1.2}
+.menu-prices{gap:8px 18px;flex-wrap:wrap;margin-top:10px}
+.menu-price{gap:6px;font-size:14px}
+.menu-price strong{font-size:17px}
+.menu-foot a{text-decoration:underline;text-underline-offset:4px;font-weight:bold}
+.about-grid{grid-template-columns:1fr 1fr;align-items:center;gap:7%}
+.store-photo{width:100%;height:100%;max-height:530px;object-fit:cover;border-radius:5px}
+.about-copy p{margin-top:18px;line-height:1.75}
+.hours{border-top:1px solid #0003;margin-top:28px;padding-top:22px}
+.hours h3{margin-bottom:12px}
+.hours dl div{padding:6px 0;gap:10px;flex-wrap:wrap}
+dd{font-weight:700}
+.contact-grid{grid-template-columns:1fr 1fr;gap:7%;margin-top:32px}
+.visit-panel{display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:16px;border-top:1px solid #fff4;padding-top:22px}
+address{font-style:normal}
+.visit-action{margin-top:6px}
+.visit-directions{background:var(--accent);color:var(--theme-dark);border:0}
+.footer-inner{padding:26px 0;border-block:1px solid #fff4;gap:30px}
+.footer-brand,.footer a{gap:10px}
+.footer-brand strong{display:block;font-size:24px}
+.footer-contact{gap:32px}
+.footer-contact h2{font:inherit}
+.footer-bottom p{padding-block:14px;font-size:14px}
+@media(max-width:980px){
+.drink-controls button{gap:6px;font-size:14px}
+.drink-layout{min-height:clamp(440px,58vw,580px)}
+.shell{width:91%}.arrows{gap:5px}.switcher{gap:18px}
+.menu-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+.menu-categories{display:grid;grid-template-columns:repeat(4,1fr)}
+.menu-category{padding:4px}
+}
+@media(max-width:740px){
+html{scroll-padding-top:66px}nav{min-height:66px}.brand img{width:38px;height:45px}.brand{gap:6px;font-size:21px}
+.navlinks a:not([href="#menu"]){display:none}.navlinks{margin-left:auto;margin-right:16px;font-size:14px}
+.visit{font-size:14px;min-height:44px;padding:0 13px;gap:5px}.visit svg{width:15px}
+.drink-layout{display:flex;flex-direction:column;min-height:0;text-align:center}
+.drink-caption{display:contents}.series{justify-content:center;font-size:10px;gap:8px;margin-top:28px}
+.series:before,.series:after{content:"";height:1px;width:22px;background:currentColor}
+#drink-title{display:flex;align-items:center;justify-content:center;gap:.17em;min-height:clamp(46px,13.4vw,79px);font-size:clamp(44px,13vw,76px);margin:14px 0 10px;line-height:1.03}
+#drink-title span:empty{display:none}#drink-title em{display:inline}
+[data-drink-theme=caramel] #drink-title{font-size:9.6vw}
+#drink-note{font-size:15px;line-height:1.4;max-width:310px;margin:auto;min-height:42px;text-wrap:balance;display:grid;align-items:center}
+.drink-stage{position:relative;inset:auto;max-height:none;width:min(108%,510px);height:clamp(265px,min(91vw,43svh),450px)}
+.drink-actions{order:3}.drink-menu{min-height:46px;margin:0 auto 25px;padding:0 21px;font-size:14px;gap:18px}
+.stamp{width:clamp(52px,16vw,68px);right:2%;top:4%}
+.arrows{display:none}.switcher{min-height:78px}.drink-controls{grid-template-columns:1fr .86fr 1.3fr 1fr}
+.drink-controls button{flex-direction:column;gap:4px;padding:9px 2px;font-size:13px;line-height:1.18;text-align:center;min-height:78px;text-wrap:balance}
+.drink-controls i{font-size:13px}
+#favorites .shell{gap:16px 4px}#favorites h2{font-size:clamp(23px,6.5vw,35px)}.favorites-menu-link{font-size:13px}
+.feature-grid{gap:7px}.feature h3{font:700 14px/1.2 "DM Sans",sans-serif;letter-spacing:0;margin-top:10px}
+.feature img{height:clamp(98px,30vw,168px)}
+.menu-header,.footer-inner,.footer-contact{align-items:start;flex-direction:column}
+.menu-search{width:100%}.menu-categories{grid-template-columns:repeat(3,1fr);margin:18px 0;gap:2px}.menu-category{font-size:13px;line-height:1.2}
+.menu-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+.menu-price{font-size:13px;gap:4px}.menu-price strong{font-size:15px}.menu-prices{column-gap:12px}
+.about-grid,.contact-grid{grid-template-columns:1fr;gap:30px}.hours dl{font-size:14px}.store-photo{height:auto}
+.footer-contact{gap:0}.footer-follow h2{display:none}.footer-inner{gap:12px}.footer-contact{flex-direction:row;flex-wrap:wrap;gap:0 22px;font-size:14px}
+.section,.contact{padding-block:36px}
+}
+@media(max-width:365px){.brand{font-size:18px}.navlinks{margin-right:9px}.visit svg{display:none}.visit{padding:0 10px}.drink-controls button{font-size:12px}.menu-prices{display:grid}.feature h3{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.duplicate{display:none}html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+#favorites{padding-block:clamp(32px,4vw,60px)}
+.feature{display:flex;align-items:center;gap:16px;padding:clamp(14px,2vw,28px);background:#f2e1ca;color:#58341f;border-radius:6px;transition:transform .3s}
+.feature:nth-child(2){background:#e3e8cd;color:#344221}
+.feature:nth-child(3){background:#f6ded9;color:#79392d}
+.feature svg{width:clamp(40px,5vw,68px)}
+.feature h3{margin:0}.feature span{margin-left:auto;font:24px Arial}
+.feature:hover{transform:translateY(-4px)}
+#matcha{background:#233019;color:#fffaec;padding-block:clamp(36px,5vw,76px)}
+.matcha-head,.blend-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.matcha-head em{color:#cee69f}
+.matcha-head p{color:#e2e5d4;margin-top:12px}
+.blend-nav{display:none}
+.blend-nav button{width:44px;height:44px;border-radius:50%;border:1px solid #fff8;font:22px Arial}
+.blend-nav button:disabled{opacity:.4;cursor:default}
+.blends{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,22px);margin-top:28px}
+.blend{min-width:0;--tile:#d9e6b1;--print:#253915}
+.blend:nth-child(2){--tile:#f4cfc7;--print:#692638}
+.blend:nth-child(3){--tile:#dfbf98;--print:#512910}
+.blend:nth-child(4){--tile:#bcce96;--print:#243717}
+.poster{background:var(--tile);color:var(--print);display:grid;place-items:center;width:100%;aspect-ratio:4/5;position:relative;border-radius:5px;container-type:inline-size}
+.poster:focus-visible{outline-offset:-4px;outline-color:var(--print)}
+.poster:before{content:"";position:absolute;bottom:6%;height:8%;width:55%;background:radial-gradient(ellipse,#3c240955,transparent 70%);transition:transform .45s}
+.blend-cup{position:absolute;width:75%;height:73%;filter:drop-shadow(2px 7px 5px #35220916);transition:transform .5s cubic-bezier(.2,.75,.15,1)}
+.poster[aria-expanded=true] .blend-cup{transform:translateY(3%) scale(.76)}
+.poster[aria-expanded=true]:before{transform:scale(.72) translateY(-90%)}
+.ingredient{position:absolute;font:italic 600 clamp(13px,5.6cqw,20px)/1.05 Georgia,serif;opacity:0;transition:opacity .3s;text-wrap:balance}
+.ingredient svg{width:18cqw;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ingredient path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease .12s}
+.ing-0{top:6%;left:5%;width:43%;transform:rotate(-6deg)}
+.ing-0 svg{margin:2cqw 0 0 11cqw;transform:rotate(20deg)}
+.ing-1{right:3%;top:17%;width:23%;transform:rotate(8deg)}
+.ing-1 svg{transform:scaleX(-1) rotate(25deg);margin-top:2cqw}
+.ing-2{left:4%;bottom:5%;width:47%;transform:rotate(-4deg)}
+.ing-2 svg{position:absolute;bottom:128%;left:25%;transform:scaleY(-1) rotate(19deg)}
+.poster[aria-expanded=true] .ingredient{opacity:1;transition-delay:.14s}
+.poster[aria-expanded=true] path{stroke-dashoffset:0}
+.expand{position:absolute;bottom:12px;right:12px;border:1px solid currentColor;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+.expand:before,.expand:after{content:'';width:14px;height:1.5px;background:currentColor;position:absolute}
+.expand:after{transform:rotate(90deg);transition:transform .3s}
+[aria-expanded=true] .expand:after{transform:none}
+.blend h3{margin:17px 0 8px;font-size:clamp(21px,1.78vw,28px);text-wrap:balance}
+.blend-prices{font-size:clamp(14px,1.1vw,17px);color:#e2e5d4;word-spacing:2px}
+@media(max-width:1050px){
+ .blends{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain}
+ .blend{flex:0 0 30%;scroll-snap-align:start}
+ .blend-nav{display:flex}
+ .feature{gap:9px;padding:14px}.feature h3{font-size:20px}
+}
+@media(max-width:740px){
+ .blend{flex-basis:clamp(237px,74vw,312px)}
+ .feature{flex-direction:column;gap:8px;padding:12px 3px}.feature h3{font-size:14px}.feature span{display:none}
+ .matcha-head{align-items:end}.matcha-head h2{font-size:clamp(30px,7vw,40px)}
+ .matcha-head p{font-size:14px}.blend-nav{gap:5px}
+ .blends{margin-top:18px}.blend h3{font-size:23px}
+ #favorites h2{font-size:clamp(22px,6vw,32px)}
+}
+@media(max-width:380px){.matcha-head p{max-width:175px}.feature h3{font-size:13px}}
+</style></head>
+<body>
+<header><nav class="shell" aria-label="Main">
+<a class="brand" href="#top"><img src="assets/logo.webp" width="52" height="58" alt="">Yiyo's Corner</a>
+<div class="navlinks"><a href="#favorites">Favorites</a><a href="#matcha">Matcha</a><a href="#menu">Menu</a><a href="#about">Our story</a></div>
+<a class="visit" href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Visit us</a>
+</nav></header>
+<main id="top">
+<section class="drink-showcase" id="drink-showcase" aria-labelledby="drink-title">
+  <div class="shell drink-layout">
+    <div class="drink-caption">
+      <div aria-live="polite" aria-atomic="true">
+        <div class="series">The signature series</div><h1 id="drink-title"><span>Dirty</span> <em>Matcha.</em></h1>
+        <p id="drink-note">Earthy matcha, bold coffee, and milk over ice.</p>
+      </div>
+      <div class="drink-actions">
+        <a class="drink-menu" href="#menu">Explore menu <span aria-hidden="true">&darr;</span></a>
+        
+      </div>
+    </div>
+    <div class="drink-stage" id="drink-stage">
+      <div class="drink-scene" data-scene="matcha" aria-hidden="false">
+        <div class="cup-enter"><div class="cup-depth">
+          <svg class="cup-photo" viewBox="0 0 336 470" role="img" aria-label="Iced Dirty Matcha in a Yiyo's Corner cup">
+            <defs><clipPath id="cut-matcha"><path d="M41 88 C42 69 110 59 193 61 Q199 50 215 62 C256 65 291 74 292 88 L293 96 Q293 102 278 108 L263 182 L239 376 L232 395 C223 424 113 424 97 395 L90 355 L67 180 L55 108 Q39 101 41 88Z"/></clipPath></defs>
+            <g transform="translate(168 0) scale(1) translate(-168 0)">
+              <image href="photo-preview/matcha.webp" x="-250" width="836" height="470" preserveAspectRatio="none" clip-path="url(#cut-matcha)"/>
+            </g>
+          </svg>
+        </div></div>
+      </div>
+      <div class="drink-scene" data-scene="mocha" aria-hidden="true">
+        <div class="cup-enter"><div class="cup-depth">
+          <svg class="cup-photo" viewBox="0 0 336 470" role="img" aria-label="Iced Mocha in a Yiyo's Corner cup">
+            <defs><clipPath id="cut-mocha"><path d="M39 104 C39 66 294 65 295 103 Q296 114 279 119 L269 176 L234 379 L228 399 C217 429 115 430 103 399 L95 379 L65 175 L54 119 Q38 114 39 104Z"/></clipPath></defs>
+            <g transform="translate(168 -21) scale(1.038) translate(-168 0)">
+              <image href="photo-preview/mocha.webp" x="-250" width="836" height="470" preserveAspectRatio="none" clip-path="url(#cut-mocha)"/>
+            </g>
+          </svg>
+        </div></div>
+      </div>
+      <div class="drink-scene" data-scene="caramel" aria-hidden="true">
+        <div class="cup-enter"><div class="cup-depth">
+          <svg class="cup-photo" viewBox="0 0 336 470" role="img" aria-label="Iced Caramel Macchiato in a Yiyo's Corner cup">
+            <defs><clipPath id="cut-caramel"><path d="M39 94 C40 49 294 48 297 94 Q298 105 282 113 L271 171 L244 359 L241 394 L234 410 C221 439 116 440 99 411 L91 391 L89 366 L64 173 L53 113 Q38 105 39 94Z"/></clipPath></defs>
+            <g transform="translate(168 -1) scale(0.967) translate(-168 0)">
+              <image href="photo-preview/caramel.webp" x="-250" width="836" height="470" preserveAspectRatio="none" clip-path="url(#cut-caramel)"/>
+            </g>
+          </svg>
+        </div></div>
+      </div>
+      <div class="drink-scene" data-scene="latte" aria-hidden="true">
+        <div class="cup-enter"><div class="cup-depth">
+          <svg class="cup-photo" viewBox="0 0 336 470" role="img" aria-label="Iced Spanish Latte in a Yiyo's Corner cup">
+            <defs><clipPath id="cut-latte"><path d="M36 91 C36 60 300 59 300 92 Q302 100 288 105 L275 167 L252 348 L243 399 L239 415 C225 440 113 440 99 416 L93 392 L88 351 L62 171 L49 105 Q35 100 36 91Z"/></clipPath></defs>
+            <g transform="translate(168 -13) scale(0.992) translate(-168 0)">
+              <image href="photo-preview/latte.webp" x="-250" width="836" height="470" preserveAspectRatio="none" clip-path="url(#cut-latte)"/>
+            </g>
+          </svg>
+        </div></div>
+      </div>
+      <button class="motion-toggle" aria-label="Pause floating motion" type="button">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M4 2h3v12H4zM10 2h3v12h-3z"/><path class="play" d="M3 1l11 7-11 7z"/></svg>
+      </button>
+      <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="ring" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1 -90 0"/></defs>
+        <text><textPath href="#ring" textLength="281">CALABANGA &#10022; CAMARINES SUR &#10022; YIYO'S CORNER &#10022; </textPath></text>
+        <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M39 53h36c0 20-6 26-18 26S39 70 39 53ZM75 55q15-3 10 8-3 6-12 6M36 83h45M49 46c-8-8 7-9 0-16M58 46c-8-8 7-9 0-16M67 46c-8-8 7-9 0-16"/></g>
+      </svg>
+    </div>
+  </div>
+<div class="shell switcher"><div class="drink-controls" role="group" aria-label="Featured drinks" hidden>
+          <button type="button" data-beverage="matcha" aria-pressed="true" aria-controls="drink-stage"><i aria-hidden="true">01</i><span>Dirty Matcha</span></button>
+          <button type="button" data-beverage="mocha" aria-pressed="false" aria-controls="drink-stage"><i aria-hidden="true">02</i><span>Mocha</span></button>
+          <button type="button" data-beverage="caramel" aria-pressed="false" aria-controls="drink-stage"><i aria-hidden="true">03</i><span>Caramel Macchiato</span></button>
+          <button type="button" data-beverage="latte" aria-pressed="false" aria-controls="drink-stage"><i aria-hidden="true">04</i><span>Spanish Latte</span></button>
+        </div>
+<div class="arrows"><button aria-label="Previous drink" data-step="-1"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+<button aria-label="Next drink" data-step="1"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div></div>
+</section>
+<section class="section" id="favorites"><div class="shell"><h2 class="section-title">Explore our <em>favorites</em></h2>
+<div class="feature-grid"><a href="#menu" class="feature" data-category="Coffee"><svg aria-hidden="true" viewBox="0 0 64 64" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22h39l-3 15q-2 10-15 10h-4Q13 47 11 37ZM48 25q13-3 9 7-2 5-10 5M6 51h46M21 16c-6-6 5-6 0-12M30 16c-6-6 5-6 0-12M39 16c-6-6 5-6 0-12"/></svg><h3>Coffee</h3><span aria-hidden="true">&searr;</span></a><a href="#menu" class="feature" data-category="Non-Coffee"><svg aria-hidden="true" viewBox="0 0 64 64" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19h34l-4 37H19ZM12 19q-1-6 4-6h32q5 0 4 6ZM20 30q6-5 12 0t14 0M34 13l4-10h11M24 47a2 2 0 1 1 0 .1M36 49a2 2 0 1 1 0 .1M31 41a2 2 0 1 1 0 .1M41 39a2 2 0 1 1 0 .1"/></svg><h3>Non-Coffee</h3><span aria-hidden="true">&searr;</span></a><a href="#menu" class="feature" data-category="Ice Cream"><svg aria-hidden="true" viewBox="0 0 64 64" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 32l14 26 14-26ZM20 32q-10-6 0-12-4-5 6-9 6-2 7-9 13 7 10 15 11 6 3 15M20 20q15 4 23-3M17 27q19 4 30-4M24 34l12 13M39 34l-11 13"/></svg><h3>Ice Cream</h3><span aria-hidden="true">&searr;</span></a></div><a href="#menu" class="favorites-menu-link">Full menu &darr;</a></div></section>
+<section id="matcha" class="section" aria-labelledby="matcha-heading">
+ <div class="shell"><div class="matcha-head">
+  <div><h2 id="matcha-heading">Meet your <em>matcha</em></h2>
+  <p>Tap a cup to reveal its ingredients.</p></div>
+  <div class="blend-nav"><button type="button" aria-label="Previous matcha">&larr;</button><button type="button" aria-label="Next matcha">&rarr;</button></div>
+ </div>
+ <div class="blends">
+ <article class="blend" data-item="Matcha Latte">
+  <button type="button" class="poster" aria-label="Show ingredients for Iced Matcha Latte" aria-expanded="false" aria-controls="notes1">
+   <svg class="blend-cup" viewBox="223 485 318 495" aria-hidden="true">
+    <defs><clipPath id="outline1"><path d="M225 525L230 504C240 481 520 481 533 504L538 525L517 526L504 590L476 909L471 945Q467 975 384 978Q307 977 295 950L288 910L252 586L244 525Z"/></clipPath></defs>
+    <image href="matcha-preview/1.webp" width="768" height="1086" preserveAspectRatio="none" clip-path="url(#outline1)"/>
+   </svg>
+   <span class="annotations" id="notes1"><span class="ingredient ing-0">Sweetened matcha<svg viewBox="0 0 68 38" aria-hidden="true"><path pathLength="1" d="M4 3Q8 33 61 29M52 22L62 29L52 35"/></svg></span><span class="ingredient ing-1">Ice<svg viewBox="0 0 68 38" aria-hidden="true"><path pathLength="1" d="M4 3Q8 33 61 29M52 22L62 29L52 35"/></svg></span><span class="ingredient ing-2">Milk<svg viewBox="0 0 68 38" aria-hidden="true"><path pathLength="1" d="M4 3Q8 33 61 29M52 22L62 29L52 35"/></svg></span></span>
+   <span class="expand" aria-hidden="true"></span>
+  </button>
+  <h3>Iced Matcha Latte</h3><p class="blend-prices"></p>
+ </article>
+ <article class="blend" data-item="Strawberry Matcha">
+  <button type="button" class="poster" aria-label="Show ingredients for Strawberry Matcha Latte" aria-expanded="false" aria-controls="notes2">
+   <svg class="blend-cup" viewBox="232 436 304 542" aria-hidden="true">
+    <defs><clipPath id="outline2"><path d="M235 461C230 430 526 430 534 456Q536 464 512 469L506 551L502 558L478 903L475 941C467 989 301 984 293 936L288 907L266 554L261 546L249 467Z"/></clipPath></defs>
+    <image href="matcha-preview/2.webp" width="768" height="1086" preserveAspectRatio="none" clip-path="url(#outline2)"/>
+   </svg>
+   <span class="annotations" id="notes2"><span class="ingredient ing-0">Sweetened matcha<svg viewBox="0 0 68 38" aria-hidden="true"><path pathLength="1" d="M4 3Q8 33 61 29M52 22L62 29L52 35"/></svg></span><span class="ingredient ing-1">Milk<svg viewBox="0 0 68 38" aria-hidden="true"><path pathLength="1" d="M4 3Q8 33 61 29M52 22L62 29L52 35"/></svg></span><span class="ingredient ing-2">Strawberry jam & syrup<svg viewBox="0 0 68 38" aria-hidden="true"><path pathLength="1" d="M4 3Q8 33 61 29M52 22L62 29L52 35"/></svg></span></span>
+   <span class="expand" aria-hidden="true"></span>
+  </button>
+  <h3>Strawberry Matcha Latte</h3><p class="blend-prices"></p>
+ </article>
+ <article class="blend" data-item="Dirty Matcha">
+  <button type="button" class="poster" aria-label="Show ingredients for Dirty Matcha Latte" aria-expanded="false" aria-controls="notes3">
+   <svg class="blend-cup" viewBox="210 437 348 520" aria-hidden="true">
+    <defs><clipPath id="outline3"><path d="M212 473L216 444Q373 435 550 446L556 478L531 478L523 551L515 580L477 903L470 930C460 961 315 962 299 932L292 899L245 551L237 475Z"/></clipPath></defs>
+    <image href="matcha-preview/3.webp" width="768" height="1086" preserveAspectRatio="none" clip-path="url(#outline3)"/>
+   </svg>
+   <span class="annotations" id="notes3"><span class="ingredient ing-0">Espresso<svg viewBox="0 0 68 38" aria-hidden="true"><path pathLength="1" d="M4 3Q8 33 61 29M52 22L62 29L52 35"/></svg></span><span class="ingredient ing-1">Milk<svg viewBox="0 0 68 38" aria-hidden="true"><path pathLength="1" d="M4 3Q8 33 61 29M52 22L62 29L52 35"/></svg></span><span class="ingredient ing-2">Sweetened matcha<svg viewBox="0 0 68 38" aria-hidden="true"><path pathLength="1" d="M4 3Q8 33 61 29M52 22L62 29L52 35"/></svg></span></span>
+   <span class="expand" aria-hidden="true"></span>
+  </button>
+  <h3>Dirty Matcha Latte</h3><p class="blend-prices"></p>
+ </article>
+ <article class="blend" data-item="Matcha Milk Tea">
+  <button type="button" class="poster" aria-label="Show ingredients for Matcha Milk Tea" aria-expanded="false" aria-controls="notes4">
+   <svg class="blend-cup" viewBox="186 451 395 524" aria-hidden="true">
+    <defs><clipPath id="outline4"><path d="M188 499C184 441 565 437 578 495Q583 520 552 524L530 611L524 627L472 921C458 991 306 984 286 919L237 616L212 525Q188 518 188 499Z"/></clipPath></defs>
+    <image href="matcha-preview/4.webp" width="768" height="1086" preserveAspectRatio="none" clip-path="url(#outline4)"/>
+   </svg>
+   <span class="annotations" id="notes4"><span class="ingredient ing-0">Matcha<svg viewBox="0 0 68 38" aria-hidden="true"><path pathLength="1" d="M4 3Q8 33 61 29M52 22L62 29L52 35"/></svg></span><span class="ingredient ing-1">Tea<svg viewBox="0 0 68 38" aria-hidden="true"><path pathLength="1" d="M4 3Q8 33 61 29M52 22L62 29L52 35"/></svg></span><span class="ingredient ing-2">Boba pearls<svg viewBox="0 0 68 38" aria-hidden="true"><path pathLength="1" d="M4 3Q8 33 61 29M52 22L62 29L52 35"/></svg></span></span>
+   <span class="expand" aria-hidden="true"></span>
+  </button>
+  <h3>Matcha Milk Tea</h3><p class="blend-prices"></p>
+ </article></div>
+ </div>
+</section>
+<section class="section menu-area" id="menu">
+  <div class="shell">
+    <div class="menu-header">
+      <div>
+        <h2 class="section-title">Yiyo's <em>menu</em></h2>
+        <p class="section-intro">Pick a category or search for a favorite. Prices and availability may change in store.</p>
+      </div>
+      <label class="menu-search">Search the menu
+        <input type="search" id="menuSearch" placeholder="Try mocha or siomai">
+      </label>
+    </div>
+    <div class="menu-categories" id="filterList" role="tablist" aria-label="Menu categories"></div>
+    <div class="menu-results">
+      <h3 id="menuResultsTitle" aria-live="polite" aria-atomic="true">Coffee</h3>
+      <div id="menuItems">
+        <div class="menu-products" id="menuSearchResults" hidden></div>
+      </div>
+    </div>
+    <p class="menu-foot"><a href="https://www.facebook.com/messages/t/1393493933852975" target="_blank" rel="noopener noreferrer">Message us on Messenger</a> about availability, pickup, or delivery. Delivery depends on service availability.</p>
+  </div>
+</section>
+<section class="section" id="about">
+  <div class="shell about-grid">
+    <img class="store-photo" src="assets/storefront-small.webp" alt="Actual Yiyo's Corner storefront in the evening with hand-painted colorful wall art and string lights">
+    <div class="about-copy">
+      <h2 class="section-title">A little corner of <em>happiness.</em></h2>
+      <p>Yiyo's Corner started with a simple idea: a small family store where neighbors can stop by for everyday needs, a snack or a drink.</p>
+      <p>Part sari-sari store, part café, we're building our little corner one day at a time. And because Yiyo loves ice cream, you'll find that sweet little detail right in our logo.</p>
+      <div class="hours">
+        <h3>Opening hours</h3>
+        <dl>
+          <div><dt>Saturday&ndash;Thursday</dt><dd>10:00 AM &ndash; 10:00 PM</dd></div>
+          <div><dt>Friday</dt><dd>1:00 PM &ndash; 10:00 PM</dd></div>
+        </dl>
+      </div>
+      
+    </div>
+  </div>
+</section>
+<section class="contact" id="visit">
+  <div class="shell">
+    <h2>Visit us</h2>
+    <div class="contact-grid">
+      <div class="visit-panel">
+        <h3>Find us in Calabanga</h3>
+        <address>Zone 5, Sta. Cruz Ratay<br>Calabanga, 4405 Camarines Sur<br>Philippines</address>
+        <a class="visit-action visit-directions" href="https://maps.app.goo.gl/dUFBCTMdyJESHhqm7" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+      </div>
+      <div class="visit-panel">
+        <h3>Get in touch</h3>
+        <p>Ask us about pickup or whether delivery is available for your address.</p>
+        <a class="visit-action visit-message" href="https://www.facebook.com/messages/t/1393493933852975" target="_blank" rel="noopener noreferrer">Message on Messenger</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="shell footer-inner">
+    <div class="footer-brand">
+      <img src="assets/logo.webp" alt="" width="58" height="58" loading="lazy">
+      <div>
+        <strong>Yiyo's Corner</strong>
+        <span>Calabanga, Camarines Sur</span>
+      </div>
+    </div>
+    <div class="footer-contact">
+      <section class="footer-follow" aria-labelledby="follow-title">
+        <h2 id="follow-title">Follow for updates</h2>
+        <ul class="footer-links">
+          <li><a href="https://www.facebook.com/profile.php?id=61595713926960" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12C24 5.373 18.627 0 12 0S0 5.373 0 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078V12h3.047V9.356c0-3.008 1.792-4.67 4.533-4.67 1.312 0 2.686.234 2.686.234v2.953H15.83c-1.49 0-1.955.925-1.955 1.875V12h3.328l-.532 3.469h-2.796v8.385C19.612 22.954 24 17.99 24 12Z"/></svg><span>Facebook</span></a></li>
+          
+        </ul>
+      </section>
+      <a class="footer-phone" href="tel:+639616352016"><svg viewBox="1.5 1.5 21 21" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-1.5 2a14 14 0 0 1-7.5-7.5L9 8l-2-5Z"/></svg><span>+63 961 635 2016</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="shell">&copy; <span id="year"></span> Yiyo's Corner <a href="#top">Back to top &uarr;</a></p>
+  </div>
+</footer>
+<script>
+const menu=[
+['Coffee','Caramel Macchiato','16oz ₱49 · 22oz ₱69'],['Coffee','Spanish Latte','16oz ₱49 · 22oz ₱69'],['Coffee','Mocha','16oz ₱49 · 22oz ₱69'],['Coffee','Dirty Matcha','16oz ₱49 · 22oz ₱69'],
+['Non-Coffee','Matcha Latte','16oz ₱35 · 22oz ₱45'],['Non-Coffee','Choco Lava','16oz ₱35 · 22oz ₱45'],['Non-Coffee','Milky Choco','16oz ₱35 · 22oz ₱45'],['Non-Coffee','Mango Milk','16oz ₱35 · 22oz ₱45'],['Non-Coffee','Strawberry Milk','16oz ₱35 · 22oz ₱45'],['Non-Coffee','Strawberry Matcha','16oz ₱35 · 22oz ₱45'],
+['Milk Tea','Okinawa Milk Tea','16oz ₱35 · 22oz ₱50'],['Milk Tea','Hokkaido Milk Tea','16oz ₱35 · 22oz ₱50'],['Milk Tea','Wintermelon Milk Tea','16oz ₱35 · 22oz ₱50'],['Milk Tea','Dark Choco Milk Tea','16oz ₱45 · 22oz ₱60'],['Milk Tea','Matcha Milk Tea','16oz ₱45 · 22oz ₱60'],['Milk Tea','Cookies & Cream Milk Tea','16oz ₱45 · 22oz ₱60'],['Milk Tea','Chocolate Milk Tea','16oz ₱45 · 22oz ₱60'],
+['Fruit Tea Soda','Lemon Fruit Tea Soda','16oz ₱35 · 22oz ₱45'],['Fruit Tea Soda','Yuzu Fruit Tea Soda','16oz ₱35 · 22oz ₱45'],['Fruit Tea Soda','Lychee Fruit Tea Soda','16oz ₱35 · 22oz ₱45'],['Fruit Tea Soda','Strawberry Fruit Tea Soda','16oz ₱35 · 22oz ₱45'],
+['Fruit Soda','Lemon Fruit Soda','16oz ₱40 · 22oz ₱50'],['Fruit Soda','Yuzu Fruit Soda','16oz ₱40 · 22oz ₱50'],['Fruit Soda','Lychee Fruit Soda','16oz ₱40 · 22oz ₱50'],['Fruit Soda','Strawberry Fruit Soda','16oz ₱40 · 22oz ₱50'],
+['Floats','Coke Float','8oz ₱20 · 12oz ₱30 · 16oz ₱40 · 22oz ₱50'],['Floats','Choco Float','8oz ₱30 · 12oz ₱40 · 16oz ₱50 · 22oz ₱60'],
+['Ice Cream','Small Cone','₱10'],['Ice Cream','Medium Cone','₱15'],['Ice Cream','Sugar Cone','₱20'],['Ice Cream','Sundae Cup','₱35'],
+['Fries & Siomai','Cheese Fries','Small ₱30 · Medium ₱45 · Large ₱60'],['Fries & Siomai','Barbeque Fries','Small ₱30 · Medium ₱45 · Large ₱60'],['Fries & Siomai','Sour Cream Fries','Small ₱30 · Medium ₱45 · Large ₱60'],['Fries & Siomai','Siomai (per pc)','₱5'],
+];
+const menuPhotos = {
+  'Caramel Macchiato': ['caramel-macchiato.webp', 'Iced coffee with caramel drizzle'],
+  'Spanish Latte': ['spanish-latte.webp', 'Iced coffee with swirls of milk'],
+  Mocha: ['mocha.webp', 'Iced mocha topped with chocolate powder'],
+  'Dirty Matcha': ['dirty-matcha.webp', 'Iced drink with layers of green matcha, milk, and coffee'],
+};
+
+const categories = [...new Set(menu.map(([category]) => category))];
+const filters = document.querySelector('#filterList');
+const search = document.querySelector('#menuSearch');
+const resultsTitle = document.querySelector('#menuResultsTitle');
+const items = document.querySelector('#menuItems');
+const searchResults = document.querySelector('#menuSearchResults');
+const tabs = [];
+let current = categories[0];
+
+for (const [index, category] of categories.entries()) {
+  const button = document.createElement('button');
+  const panel = document.createElement('div');
+  button.className = 'menu-category';
+  button.type = 'button';
+  button.id = 'menu-tab-' + index;
+  button.textContent = category;
+  button.setAttribute('role', 'tab');
+  button.setAttribute('aria-controls', 'menu-panel-' + index);
+  button.addEventListener('click', () => {
+    current = category;
+    search.value = '';
+    renderMenu();
+  });
+
+  panel.id = 'menu-panel-' + index;
+  panel.className = 'menu-products';
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', button.id);
+  panel.tabIndex = 0;
+  panel.hidden = true;
+  panel.append(...menu.filter(item => item[0] === category).map(item => createMenuCard(item, false)));
+
+  filters.append(button);
+  items.append(panel);
+  tabs.push({ category, button, panel });
+}
+
+filters.addEventListener('keydown', event => {
+  const index = tabs.findIndex(({ button }) => button === event.target);
+  if (index < 0) return;
+
+  const last = tabs.length - 1;
+  let next;
+  if (event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
+  else if (event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
+  else if (event.key === 'Home') next = 0;
+  else if (event.key === 'End') next = last;
+  else return;
+
+  event.preventDefault();
+  tabs[index].button.tabIndex = -1;
+  tabs[next].button.tabIndex = 0;
+  tabs[next].button.focus();
+});
+
+function createMenuCard([category, name, prices], showCategory) {
+  const card = document.createElement('article');
+  card.className = 'menu-card';
+  const photo = menuPhotos[name];
+  if (photo) {
+    const image = document.createElement('img');
+    image.className = 'product-art';
+    image.src = 'assets/' + photo[0];
+    image.alt = photo[1];
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    const frame = document.createElement('div');
+    frame.className = 'product-frame';
+    frame.append(image);
+    card.append(frame);
+  }
+
+  const copy = document.createElement('div');
+  copy.className = 'menu-card-copy';
+  if (showCategory) {
+    const label = document.createElement('small');
+    label.textContent = category;
+    copy.append(label);
+  }
+
+  const heading = document.createElement('h4');
+  heading.textContent = name;
+  const priceList = document.createElement('ul');
+  priceList.className = 'menu-prices';
+  for (const entry of prices.split(' \u00b7 ')) {
+    const price = document.createElement('li');
+    price.className = 'menu-price';
+    const [size, amount] = entry.split('\u20b1');
+    const label = size.trim().replace(/^(\d+)oz$/, '$1 oz');
+    if (label) {
+      const sizeLabel = document.createElement('span');
+      sizeLabel.textContent = label;
+      price.append(sizeLabel);
+    }
+    const value = document.createElement('strong');
+    value.textContent = '\u20b1' + amount;
+    price.append(value);
+    priceList.append(price);
+  }
+  copy.append(heading, priceList);
+  card.append(copy);
+  return card;
+}
+
+function renderMenu() {
+  const query = search.value.trim().toLowerCase();
+  for (const { category, button, panel } of tabs) {
+    const active = category === current;
+    button.tabIndex = active ? 0 : -1;
+    button.setAttribute('aria-selected', active && !query);
+    panel.hidden = !active || Boolean(query);
+  }
+  searchResults.hidden = !query;
+  if (!query) {
+    resultsTitle.textContent = current;
+    searchResults.replaceChildren();
+    return;
+  }
+
+  const matches = menu.filter(([category, name]) =>
+    name.toLowerCase().includes(query) || category.toLowerCase().includes(query));
+  resultsTitle.textContent = matches.length ? `Search results (${matches.length})` : 'No matching items';
+  searchResults.replaceChildren(...matches.map(item => createMenuCard(item, true)));
+  if (!matches.length) {
+    const message = document.createElement('p');
+    message.className = 'menu-empty';
+    message.textContent = 'Try another search or pick a category.';
+    searchResults.append(message);
+  }
+}
+
+search.addEventListener('input', renderMenu);
+renderMenu();
+document.querySelector('#year').textContent = new Date().getFullYear();
+
+const showcase = document.querySelector('#drink-showcase');
+const drinkScenes = [...showcase.querySelectorAll('.drink-scene')];
+const drinkTitle = document.querySelector('#drink-title');
+const drinkNote = document.querySelector('#drink-note');
+const drinkControls = showcase.querySelector('.drink-controls');
+const drinkButtons = [...drinkControls.querySelectorAll('button')];
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const stillMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const featuredDrinks = {
+  matcha: { first: 'Dirty', last: 'Matcha.', note: 'Earthy matcha, bold coffee, and milk over ice.' },
+  mocha: { first: '', last: 'Mocha.', note: 'Iced coffee and chocolate.' },
+  caramel: { first: 'Caramel', last: 'Macchiato.', note: 'Iced coffee, milk, and caramel.' },
+  latte: { first: 'Spanish', last: 'Latte.', note: 'Iced coffee with swirls of milk.' },
+};
+const stage = document.querySelector('.drink-stage');
+const toggle = stage.querySelector('.motion-toggle');
+const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+let currentIndex = 0;
+let touchStart;
+let paused = false;
+
+function selectDrink(index, direction) {
+  const next = (index + drinkButtons.length) % drinkButtons.length;
+  if(next === currentIndex) return;
+  const id = drinkButtons[next].dataset.beverage;
+  const {first,last,note} = featuredDrinks[id];
+  stage.style.setProperty('--way',direction || Math.sign(next-currentIndex));
+  currentIndex = next;
+  document.documentElement.dataset.drinkTheme = id;
+  themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--theme-dark').trim();
+  drinkButtons.forEach((button,i)=>button.setAttribute('aria-pressed',i===next));
+  for(const scene of drinkScenes) scene.setAttribute('aria-hidden',scene.dataset.scene!==id);
+  drinkTitle.querySelector('span').textContent = first;
+  drinkTitle.querySelector('em').textContent = last;
+  drinkNote.textContent = note;
+  if(!stillMotion.matches) {
+    for(const el of [drinkTitle,drinkNote]){
+      el.getAnimations().forEach(a=>a.cancel());
+      el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:440,easing:'ease-out'});
+    }
+  }
+}
+drinkButtons.forEach((button,i)=>button.addEventListener('click',()=>selectDrink(i)));
+for(const arrow of document.querySelectorAll('[data-step]')){
+  const dir=Number(arrow.dataset.step);
+  arrow.onclick=()=>selectDrink(currentIndex+dir,dir);
+}
+drinkControls.addEventListener('keydown',e=>{
+  if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+  e.preventDefault();
+  const dir=e.key==='ArrowRight'?1:-1;
+  selectDrink(currentIndex+dir,dir);
+  drinkButtons[currentIndex].focus();
+});
+function centerCup(){
+  stage.style.setProperty('--px','0px');
+  stage.style.setProperty('--py','0px');
+}
+stage.addEventListener('pointermove',e=>{
+  if(paused || stillMotion.matches || !finePointer.matches || e.pointerType!=='mouse')return;
+  const bounds=stage.getBoundingClientRect();
+  stage.style.setProperty('--px',((e.clientX-bounds.left)/bounds.width-.5)*24+'px');
+  stage.style.setProperty('--py',((e.clientY-bounds.top)/bounds.height-.5)*13+'px');
+});
+stage.addEventListener('pointerleave',centerCup);
+stage.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch' && !e.target.closest('button'))touchStart=e;
+});
+stage.addEventListener('pointercancel',()=>touchStart=null);
+stage.addEventListener('pointerup',e=>{
+  if(!touchStart || e.pointerId!==touchStart.pointerId)return;
+  const dx=e.clientX-touchStart.clientX,dy=e.clientY-touchStart.clientY;
+  touchStart=null;
+  if(Math.abs(dx)>42 && Math.abs(dx)>Math.abs(dy)*1.5)selectDrink(currentIndex-Math.sign(dx),-Math.sign(dx));
+});
+toggle.onclick=()=>{
+  paused=!paused;
+  stage.classList.toggle('quiet',paused);
+  toggle.setAttribute('aria-label',paused?'Resume floating motion':'Pause floating motion');
+  centerCup();
+};
+stillMotion.addEventListener('change',centerCup);
+if('IntersectionObserver' in window){
+  new IntersectionObserver(([e])=>stage.classList.toggle('in-view',e.isIntersecting)).observe(stage);
+}else stage.classList.add('in-view');
+document.documentElement.dataset.drinkTheme='matcha';
+themeColor.content='#17260e';
+drinkControls.hidden=false;
+for(const link of document.querySelectorAll('[data-category]')){
+  link.addEventListener('click',()=>tabs.find(t=>t.category===link.dataset.category).button.click());
+}
+const row=document.querySelector('.blends');
+const posters=[...row.querySelectorAll('.poster')];
+for(const card of row.children){
+  const item=menu.find(([,name])=>name===card.dataset.item);
+  card.querySelector('.blend-prices').textContent=item[2].replaceAll('oz',' oz');
+  const button=card.querySelector('.poster');
+  function show(on){
+    button.setAttribute('aria-expanded',on);
+    button.querySelector('.annotations').setAttribute('aria-hidden',!on);
+    if(on)button.setAttribute('aria-describedby',button.getAttribute('aria-controls'));
+    else button.removeAttribute('aria-describedby');
+    button.setAttribute('aria-label',(on?'Hide':'Show')+' ingredients for '+card.querySelector('h3').textContent);
+  }
+  let pinned=button===posters[0];
+  show(pinned);
+  button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(true)});
+  button.addEventListener('pointerleave',()=>show(pinned));
+  button.onclick=()=>{pinned=button.getAttribute('aria-expanded')!=='true';show(pinned)};
+  button.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=false;show(false)}});
+}
+const [prevBlend,nextBlend]=document.querySelectorAll('.blend-nav button');
+function updateNav(){
+  prevBlend.disabled=row.scrollLeft<2;
+  nextBlend.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-2;
+}
+function browse(dir){
+  row.scrollBy({left:dir*(posters[1].getBoundingClientRect().left-posters[0].getBoundingClientRect().left),behavior:stillMotion.matches?'instant':'smooth'});
+}
+prevBlend.onclick=()=>browse(-1);
+nextBlend.onclick=()=>browse(1);
+row.addEventListener('scroll',updateNav,{passive:true});
+new ResizeObserver(updateNav).observe(row);
+updateNav();
+</script></body></html>
