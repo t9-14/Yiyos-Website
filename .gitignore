@@ -1,6 +1,7 @@
 # Keep the public website and its optimized images.
 /*
 !/.gitignore
+!/favicon.ico
 !/index.html
 !/README.md
 !/assets/
